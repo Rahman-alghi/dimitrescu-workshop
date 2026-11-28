@@ -51,3 +51,8 @@ Proyek ini menggunakan migrasi terstruktur dengan tabel-tabel inti berikut:
    ```bash
    git clone [https://github.com/Rahman-alghi/dimitrescu-workshop.git](https://github.com/Rahman-alghi/dimitrescu-workshop.git)
    cd dimitrescu-workshop
+
+## 📸 Dokumentasi & Preview Aplikasi
+
+Seluruh tampilan antarmuka (*UI Walkthrough*) untuk role **Customer**, **Admin**, dan **Owner**, serta dokumen pendukung proyek dapat dilihat melalui tautan berikut:
+* 📂 **[Lihat Preview Tampilan & Dokumentasi Lengkap (Google Drive)](https://drive.google.com/drive/folders/14MJbYZsEyaDh8QD-ClbhPZ114-NpMeCu?usp=sharing)**
