@@ -1,0 +1,164 @@
+@startuml
+!define primary_key #lightgreen
+!define foreign_key #lightblue
+
+' ===== SETUP CROW'S FOOT =====
+skinparam linetype ortho
+hide circle
+hide empty methods
+
+' ===== ENTITIES =====
+
+entity "users" as users {
+  * id : bigint <<PK>>
+  --
+  name : varchar(255)
+  email : varchar(255) <<UNIQUE>>
+  password : varchar(255)
+  role : enum(customer,admin,owner)
+  is_verified : boolean
+  verified_by : bigint <<FK>>
+  phone : varchar(20)
+  address : text
+  avatar : varchar(255)
+  timestamps
+}
+
+entity "categories" as categories {
+  * id : bigint <<PK>>
+  --
+  name : varchar(255)
+  slug : varchar(255) <<UNIQUE>>
+  description : text
+  timestamps
+}
+
+entity "products" as products {
+  * id : bigint <<PK>>
+  --
+  category_id : bigint <<FK>>
+  name : varchar(255)
+  slug : varchar(255) <<UNIQUE>>
+  description : text
+  price : decimal(12,2)
+  stock : integer
+  image : varchar(255)
+  timestamps
+}
+
+entity "carts" as carts {
+  * id : bigint <<PK>>
+  --
+  user_id : bigint <<FK>>
+  product_id : bigint <<FK>>
+  quantity : integer
+  timestamps
+}
+
+entity "orders" as orders {
+  * id : bigint <<PK>>
+  --
+  user_id : bigint <<FK>>
+  order_number : varchar(255) <<UNIQUE>>
+  status : enum(pending,processing,completed,cancelled)
+  payment_status : enum(pending,paid,failed)
+  payment_method : varchar(50)
+  payment_proof : varchar(255)
+  total : decimal(12,2)
+  shipping_address : text
+  notes : text
+  courier : varchar(100)
+  tracking_number : varchar(100)
+  shipped_at : timestamp
+  timestamps
+}
+
+entity "order_items" as order_items {
+  * id : bigint <<PK>>
+  --
+  order_id : bigint <<FK>>
+  product_id : bigint <<FK>>
+  quantity : integer
+  price : decimal(12,2)
+  timestamps
+}
+
+entity "bookings" as bookings {
+  * id : bigint <<PK>>
+  --
+  user_id : bigint <<FK>>
+  partner_garage_id : bigint <<FK>>
+  service_type : varchar(255)
+  booking_date : date
+  booking_time : time
+  status : enum(pending,confirmed,completed,cancelled)
+  notes : text
+  timestamps
+}
+
+entity "partner_garages" as partner_garages {
+  * id : bigint <<PK>>
+  --
+  name : varchar(255)
+  slug : varchar(255) <<UNIQUE>>
+  owner_name : varchar(255)
+  phone : varchar(255)
+  address : text
+  latitude : varchar(255)
+  longitude : varchar(255)
+  status : enum(active,inactive)
+  image : varchar(255)
+  timestamps
+}
+
+entity "owner_verifications" as owner_verifications {
+  * id : bigint <<PK>>
+  --
+  user_id : bigint <<FK>>
+  verified_by : bigint <<FK>>
+  status : enum(pending,verified,rejected)
+  timestamps
+}
+
+entity "reports" as reports {
+  * id : bigint <<PK>>
+  --
+  sent_by : bigint <<FK>>
+  period : varchar(255)
+  start_date : date
+  end_date : date
+  total_revenue : decimal(15,2)
+  total_orders : integer
+  avg_order_value : decimal(15,2)
+  revenue_data : json
+  payment_method_stats : json
+  top_products : json
+  notes : text
+  timestamps
+}
+
+' ===== RELATIONSHIPS (crow's foot) =====
+
+' users relationships
+users ||..o{ carts : "memiliki"
+users ||..o{ orders : "membuat"
+users ||..o{ bookings : "membooking"
+users ||..o| owner_verifications : "mengajukan"
+users ||..o{ reports : "mengirim"
+users |o..o| users : "diverifikasi oleh" <verified_by>
+users |o..o{ owner_verifications : "memverifikasi" <verified_by>
+
+' categories - products
+categories ||..o{ products : "menampung"
+
+' products relationships
+products ||..o{ carts : "diisi di"
+products ||..o{ order_items : "tercantum di"
+
+' orders - order_items
+orders ||..o{ order_items : "terdiri dari"
+
+' partner_garages - bookings
+partner_garages ||..o{ bookings : "melayani"
+
+@enduml

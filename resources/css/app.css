@@ -1,0 +1,112 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --color-surface-bright: #fbf9f4;
+    --color-inverse-on-surface: #f2f1ec;
+    --color-primary: #26170c;
+    --color-primary-fixed: #fbddca;
+    --color-inverse-surface: #30312e;
+    --color-error-container: #ffdad6;
+    --color-secondary-fixed-dim: #e9c176;
+    --color-outline-variant: #d2c4bc;
+    --color-on-secondary-fixed-variant: #5d4201;
+    --color-primary-fixed-dim: #dec1af;
+    --color-on-primary-fixed: #28180d;
+    --color-secondary-container: #fed488;
+    --color-secondary: #775a19;
+    --color-surface-container: #f0eee9;
+    --color-on-tertiary: #ffffff;
+    --color-on-primary: #ffffff;
+    --color-error: #ba1a1a;
+    --color-on-background: #1b1c19;
+    --color-on-error: #ffffff;
+    --color-surface-container-lowest: #ffffff;
+    --color-on-surface: #1b1c19;
+    --color-on-secondary: #ffffff;
+    --color-on-tertiary-fixed: #1b1c1c;
+    --color-on-surface-variant: #4f453f;
+    --color-primary-container: #3d2b1f;
+    --color-on-tertiary-container: #989696;
+    --color-surface-dim: #dbdad5;
+    --color-surface-tint: #705a4c;
+    --color-background: #fbf9f4;
+    --color-surface-container-low: #f5f3ee;
+    --color-secondary-fixed: #ffdea5;
+    --color-surface-container-highest: #e4e2dd;
+    --color-on-error-container: #93000a;
+    --color-inverse-primary: #dec1af;
+    --color-tertiary-container: #2f2f2f;
+    --color-outline: #81756e;
+    --color-on-primary-fixed-variant: #574335;
+    --color-surface-container-high: #eae8e3;
+    --color-on-secondary-fixed: #261900;
+    --color-surface-variant: #e4e2dd;
+    --color-on-secondary-container: #785a1a;
+    --color-tertiary-fixed-dim: #c8c6c5;
+    --color-surface: #fbf9f4;
+    --color-tertiary: #1a1a1a;
+    --color-on-tertiary-fixed-variant: #474747;
+    --color-tertiary-fixed: #e4e2e1;
+
+    --font-headline-md: 'Playfair Display', serif;
+    --font-display-lg-mobile: 'Playfair Display', serif;
+    --font-display-lg: 'Playfair Display', serif;
+    --font-body-md: 'Inter', sans-serif;
+    --font-technical-mono: 'Courier Prime', monospace;
+    --font-body-lg: 'Inter', sans-serif;
+    --font-label-caps: 'Inter', sans-serif;
+    --font-headline-sm: 'Playfair Display', serif;
+
+    --text-headline-md: 32px;
+    --text-headline-md--line-height: 1.3;
+    --text-headline-md--font-weight: 600;
+
+    --text-display-lg-mobile: 32px;
+    --text-display-lg-mobile--line-height: 1.2;
+    --text-display-lg-mobile--font-weight: 700;
+
+    --text-display-lg: 48px;
+    --text-display-lg--line-height: 1.1;
+    --text-display-lg--letter-spacing: -0.02em;
+    --text-display-lg--font-weight: 700;
+
+    --text-body-md: 16px;
+    --text-body-md--line-height: 1.5;
+    --text-body-md--font-weight: 400;
+
+    --text-technical-mono: 13px;
+    --text-technical-mono--line-height: 1.2;
+    --text-technical-mono--font-weight: 400;
+
+    --text-body-lg: 18px;
+    --text-body-lg--line-height: 1.6;
+    --text-body-lg--font-weight: 400;
+
+    --text-label-caps: 12px;
+    --text-label-caps--line-height: 1;
+    --text-label-caps--letter-spacing: 0.1em;
+    --text-label-caps--font-weight: 700;
+
+    --text-headline-sm: 24px;
+    --text-headline-sm--line-height: 1.4;
+    --text-headline-sm--font-weight: 600;
+
+    --spacing-stack-sm: 12px;
+    --spacing-stack-md: 24px;
+    --spacing-stack-lg: 48px;
+    --spacing-margin-mobile: 16px;
+    --spacing-base: 8px;
+    --spacing-container-max: 1280px;
+    --spacing-margin-desktop: 40px;
+    --spacing-gutter: 24px;
+
+    --radius-default: 0.125rem;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.5rem;
+    --radius-full: 0.75rem;
+}
